@@ -1,0 +1,55 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Invitados · Wilson y Paola</title>
+<style>
+body{background:#faf5ef;color:#532e39;margin:6vh auto;padding:0 5%;max-width:1050px;font:16px/1.5 system-ui}h1,h2{font:normal 40px Georgia}h2{font-size:27px}input,select,button{font:inherit;padding:10px;border:1px solid #dec8bc;background:white;border-radius:8px;color:inherit;max-width:90%}button{cursor:pointer;background:#734551;color:white}button:hover{background:#59303b}button:disabled{opacity:.6}td,th{padding:10px;text-align:left;border-bottom:1px solid #dec8bc}table{border-collapse:collapse;width:100%}td input{width:175px}#stats{display:flex;flex-wrap:wrap;gap:18px;margin:24px 0}strong{background:#f0dfd9;padding:18px;border-radius:10px;flex:1}form{display:flex;gap:8px;flex-wrap:wrap}[hidden]{display:none}#msg{color:#912742}
+</style>
+<small>WILSON & PAOLA　 /　 14.08.2027</small><h1>Lista de invitados</h1>
+<form id="login"><input type="password" autocomplete="current-password" placeholder="Contraseña privada" required aria-label="Contraseña privada"><button>Entrar</button></form>
+<p role="status" id="msg"></p>
+<div hidden id="panel"><button id="reload">Actualizar</button> <button id="exit">Cerrar sesión</button>
+<div id="stats"></div><form id="add"><input required maxlength="90" placeholder="Nombre y apellido" aria-label="Nombre y apellido"><button>Crear invitación</button></form>
+<p>Una persona por enlace. Comparte cada enlace solo con su destinatario.</p>
+<input id="search" placeholder="Buscar por nombre" aria-label="Buscar por nombre">
+<select id="filter" aria-label="Filtrar"><option>Todos</option><option>Sí</option><option>No</option><option>Pendiente</option></select>
+<div style="overflow:auto"><table><thead><tr><th>Persona</th><th>Respuesta</th><th>Actualización</th><th colspan="3">Acciones</th></tr></thead><tbody></tbody></table></div></div>
+<script src="api.js"></script><script>
+const $=s=>document.querySelector(s),msg=$('#msg')
+let pass='',rows=[],busy=false
+function draw(){
+ const count=s=>rows.filter(r=>r.status===s).length
+ $('#stats').replaceChildren()
+ for(const line of ['Invitados · '+rows.length,'Sí · '+count('Sí'),'No · '+count('No'),'Pendientes · '+count('Pendiente'),'Platos · '+count('Sí')]){
+ let b=document.createElement('strong');b.textContent=line;$('#stats').append(b)}
+ $('tbody').replaceChildren()
+ for(const r of rows){
+ if(!r.name.toLowerCase().includes($('#search').value.toLowerCase())||!['Todos',r.status].includes($('#filter').value))continue
+ const tr=$('tbody').insertRow(),name=document.createElement('input'),status=document.createElement('select')
+ tr.insertCell().append(name);name.value=r.name;name.maxLength=90
+ tr.insertCell().append(status)
+ for(const v of ['Pendiente','Sí','No'])status.add(new Option(v,v,false,v===r.status))
+ tr.insertCell().textContent=r.date
+ function btn(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;tr.insertCell().append(b)}
+ const ref={version:r.version,token:r.token}
+ btn('Guardar',()=>run('update',{...ref,name:name.value,status:status.value}))
+ btn('Enlace',async()=>{const url='https://6abo.github.io/wilson-paola/#'+r.token;try{await navigator.clipboard.writeText(url);msg.textContent='Enlace copiado para '+r.name}catch{prompt('Copia el enlace',url)}})
+ btn('Eliminar',()=>{if(confirm('¿Eliminar a '+r.name+' e invalidar su enlace?'))run('delete',ref)})
+ }
+}
+async function run(op,data={}){
+ if(busy)return
+ busy=true;msg.textContent='Consultando…'
+ $('#panel').inert=true
+ try{
+ rows=await api({op,pass,...data})
+ $('#login').hidden=true;$('#login').reset();$('#panel').hidden=false
+ if(op==='add')$('#add').reset()
+ draw();msg.textContent=op==='list'?'Lista actualizada.':'Cambio guardado.'
+ }catch(e){msg.textContent=e.message}
+ finally{busy=false;$('#panel').inert=false}
+}
+$('#login').onsubmit=e=>{e.preventDefault();pass=$('#login input').value;run('list')}
+$('#add').onsubmit=e=>{e.preventDefault();run('add',{name:$('#add input').value})}
+$('#search').oninput=$('#filter').onchange=draw
+$('#reload').onclick=()=>run('list')
+$('#exit').onclick=()=>location.reload()
+</script></html>
