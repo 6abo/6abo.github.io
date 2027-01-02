@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;text-align:center;color:#633f42;background:#f9eee4;font:21px/1.5 Georgia,serif}body:before{content:"";position:fixed;inset:0;background:var(--flowers) center/100% 100%;z-index:-2}
 body.closed{overflow:hidden}button{color:inherit;font:inherit;cursor:pointer}small,.cap{display:block;font:600 11px/1.65 Arial;letter-spacing:.25em;text-transform:uppercase}#intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4svh;transition:opacity .65s .85s}
-h1,h2,p{margin:0}h1,h2,.script{font:normal clamp(48px,8vw,92px)/1.12 'Great Vibes','Snell Roundhand','Times New Roman',serif;font-style:italic;letter-spacing:-.045em}em{color:#a77547;font-size:.76em}#intro h1{margin-top:1.6vh}
+h1,h2,p{margin:0}h1,h2,.script{font:normal clamp(48px,8vw,92px)/1.12 'Great Vibes','Snell Roundhand','Times New Roman',serif;font-style:normal;letter-spacing:0;word-spacing:.08em}em{color:#a77547;font-size:.76em}#intro h1{margin-top:1.6vh}
 #mail{width:min(80vw,65svh,510px);aspect-ratio:1.57;border:0;padding:0;position:relative;background:#b97671;box-shadow:0 24px 35px #683b343d,0 4px 7px #63352940;perspective:1200px;transition:transform .8s .55s}
 #mail>*{position:absolute;inset:0;display:block}
 #mail .letter{inset:4%;background:#fffaf0;border:5px double #d8b899;padding-top:7%;font-size:clamp(25px,5vw,54px);transition:transform .85s .45s}
@@ -37,7 +37,7 @@ a{color:inherit;text-underline-offset:6px}#answer button{display:block;backgroun
 <section><small>Sábado · 14 de agosto de 2027</small><h2>La ceremonia</h2>
 <p>Iglesia Nuestra Señora del Carmen de La Unión</p><small>Santa misa · 5:00 p. m.</small><div class="rule">♡</div><h2>La recepción</h2><p>Yunguilla</p><p><i>Pronto te compartiremos la ubicación exacta.</i></p></section>
 <section id="respuesta"><small>Tu invitación</small><h2 id="who">¿Nos acompañas?</h2><div id="answer" aria-live="polite"></div><div class="rule">♡</div><p>Con cariño,</p><h2>Wilson & Paola</h2></section></main>
-<script src="api.js"></script><script src="anillo.js"></script>
+<script src="api.js?v=2"></script><script src="anillo.js"></script>
 <script>
 const token=location.hash.slice(1), box=document.querySelector('#answer')
 document.querySelector('a').onclick=e=>{e.preventDefault();document.querySelector('#respuesta').scrollIntoView({behavior:reduced?'instant':'smooth'})}
