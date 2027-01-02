@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Wilson & Paola · 14 de agosto de 2027</title>
+<link rel="stylesheet" href="flores.css">
+<style>
+*{box-sizing:border-box}body{margin:0;text-align:center;color:#633f42;background:#f9eee4;font:21px/1.5 Georgia,serif}body:before{content:"";position:fixed;inset:0;background:var(--flowers) center/100% 100%;z-index:-2}
+body.closed{overflow:hidden}button{color:inherit;font:inherit;cursor:pointer}small,.cap{display:block;font:600 11px/1.65 Arial;letter-spacing:.25em;text-transform:uppercase}#intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4svh;transition:opacity .65s .85s}
+h1,h2,p{margin:0}h1,h2,.script{font:normal clamp(48px,8vw,92px)/1.12 'Great Vibes','Snell Roundhand','Times New Roman',serif;font-style:italic;letter-spacing:-.045em}em{color:#a77547;font-size:.76em}#intro h1{margin-top:1.6vh}
+#mail{width:min(80vw,65svh,510px);aspect-ratio:1.57;border:0;padding:0;position:relative;background:#b97671;box-shadow:0 24px 35px #683b343d,0 4px 7px #63352940;perspective:1200px;transition:transform .8s .55s}
+#mail>*{position:absolute;inset:0;display:block}
+#mail .letter{inset:4%;background:#fffaf0;border:5px double #d8b899;padding-top:7%;font-size:clamp(25px,5vw,54px);transition:transform .85s .45s}
+.sides{background:linear-gradient(105deg,#efc6bd,#d89e99);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.front{background:linear-gradient(155deg,#ffded1,#eeb5b1);clip-path:polygon(0 100%,0 99%,50% 39%,100% 99%,100% 100%);filter:brightness(1.02)}
+.flap{filter:drop-shadow(0 5px 4px #80443950);transform-origin:top;transition:transform .8s}
+.flap:before,.flap:after{position:absolute;content:"";inset:0;background:linear-gradient(125deg,#ffefb1,#b38248,#ffedab);clip-path:polygon(0 0,100% 0,52% 58%,50% 59%,48% 58%)}
+.flap:after{background:linear-gradient(155deg,#ffe0d6,#e5a5a0);transform:translateY(-2px)}
+#mail .grain{opacity:.15;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M0 0h240v240H0z'/%3E%3C/svg%3E")}
+#mail .date{top:82%;font:14px Georgia;letter-spacing:.29em}
+.go .flap{transform:rotateX(180deg);animation:turn .85s forwards}@keyframes turn{0%,49%{z-index:1}50%,100%{z-index:-1}}.go .letter{transform:translateY(-90%)}.go #mail{transform:translateY(32%)}.go #intro{opacity:0;pointer-events:none}
+#tap{background:none;border:0;padding:10px;font:italic 19px Georgia}#tap:after{content:'⌄';display:block;font:24px Georgia;animation:b 2s infinite}@keyframes b{50%{transform:translateY(6px)}}
+canvas{position:fixed;top:0;left:0;pointer-events:none;filter:drop-shadow(1px 5px 3px #5b2d2159);z-index:3}
+main{margin:0 auto;background:#fffaf3f5;width:min(94%,690px);outline:1px solid #c39d6966;outline-offset:-12px;box-shadow:0 0 50px #68402524;opacity:0;transition:opacity .7s .95s,transform .8s .9s;transform:translateY(50px)}.go main{opacity:1;transform:none}
+section{padding:85px 9%;display:grid;justify-items:center;align-content:center;gap:23px;min-height:80svh;position:relative}section:first-child{min-height:100svh;padding-top:150px}section:nth-child(even){background:#edcbc536;margin:0 14px}section:last-child{min-height:90svh}
+h2{font-size:clamp(44px,6vw,66px)}section p{max-width:390px;text-wrap:balance}section small{color:#8b5e4b;margin:8px auto}.rule{display:flex;align-items:center;gap:15px;color:#ad8050}.rule:before,.rule:after{content:'';width:52px;height:1px;background:#cfae81}
+a{color:inherit;text-underline-offset:6px}#answer button{display:block;background:#865354;color:white;border:none;border-radius:35px;padding:14px 22px;margin:12px auto;font:16px Georgia;min-width:200px}#answer button+button{background:transparent;border:1px solid;color:#774346}#answer button:disabled{opacity:.55}#answer{font-size:18px}#who{overflow-wrap:anywhere;max-width:100%}
+@media(max-aspect-ratio:3/4){body:before{background-size:135% 100%}small,.cap{font-size:10px}body{font-size:19px}main{width:91%}#intro{gap:5svh}#intro h1{font-size:12vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<body class="closed"><div id="intro"><header><small>Nuestra boda</small><h1>Wilson <em>&</em> Paola</h1></header>
+<button id="mail" aria-label="Abrir la invitación"><span class="letter script">W & P</span><span class="sides"></span><span class="front"></span><span class="flap"></span><span class="grain"></span><span class="date">14 · 08 · 2027</span></button>
+<button id="tap">Toca el anillo para abrir</button></div>
+<canvas width="360" height="360" aria-hidden="true"></canvas>
+<main inert><section><small>Nos casamos</small><h2>Wilson Barreto<br><em>&</em><br>Paola Ruilova</h2><div class="rule">♡</div>
+<p>Ya tenemos una historia juntos. Nos hace ilusión que estés ahí cuando digamos «sí».</p>
+<small>Sábado 14 de agosto de 2027</small><a href="#respuesta">Confirmar asistencia</a><span>↓</span></section>
+<section><h2>Nuestra familia</h2><p>Con la bendición de nuestros padres</p>
+<p><small>Padres de Wilson</small>César Barreto<br>Blanca Gutiérrez</p><p><small>Madre de Paola</small>Cecilia Ruilova</p>
+<div class="rule">♡</div><p><small>Y con nuestros hijos</small>Dennise, Juan, Heidi,<br>Kiara e Ian</p></section>
+<section><small>Sábado · 14 de agosto de 2027</small><h2>La ceremonia</h2>
+<p>Iglesia Nuestra Señora del Carmen de La Unión</p><small>Santa misa · 5:00 p. m.</small><div class="rule">♡</div><h2>La recepción</h2><p>Yunguilla</p><p><i>Pronto te compartiremos la ubicación exacta.</i></p></section>
+<section id="respuesta"><small>Tu invitación</small><h2 id="who">¿Nos acompañas?</h2><div id="answer" aria-live="polite"></div><div class="rule">♡</div><p>Con cariño,</p><h2>Wilson & Paola</h2></section></main>
+<script src="api.js"></script><script src="anillo.js"></script>
+<script>
+const token=location.hash.slice(1), box=document.querySelector('#answer')
+document.querySelector('a').onclick=e=>{e.preventDefault();document.querySelector('#respuesta').scrollIntoView({behavior:reduced?'instant':'smooth'})}
+function action(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;box.append(b)}
+function choose(row){
+ box.textContent='Elige una opción para registrar tu respuesta personal.'
+ for(const status of ['Sí','No'])action(status==='Sí'?'Sí, asistiré':'No podré asistir',()=>request('reply',{status,version:row.version}))
+}
+async function request(op='read',extra={}){
+ box.textContent=op==='read'?'Buscando tu invitación…':'Guardando…'
+ try{
+ let row=await api({op,token,...extra})
+ document.querySelector('#who').textContent=row.name
+ if(row.status==='Pendiente')return choose(row)
+ box.textContent=row.status==='Sí'?'¡Gracias por confirmar! Te reservamos un lugar.':'Gracias por avisarnos. Te tendremos presente.'
+ action('Editar mi respuesta',()=>choose(row))
+ }catch(e){box.textContent=e.message;action('Consultar mi respuesta',()=>request())}
+}
+if(/^[a-f0-9]{64}$/.test(token))request()
+else box.textContent='Para responder, abre el enlace personal que te enviamos. Si aún no lo tienes, escríbenos.'
+</script></body></html>
