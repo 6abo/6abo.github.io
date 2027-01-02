@@ -1,4 +1,4 @@
-const endpoint=''
+const endpoint='https://script.google.com/macros/s/AKfycbxcFfIt2cA0ApzYLrx-WVWpGQoPg6JCYoUUmKVvfDUeH0K0B6uI8MYZ6NYbKxnG5HFfvQ/exec'
 async function api(data){
  if(!endpoint)throw Error('La conexión con Google Sheets está pendiente de activación.')
  let result
